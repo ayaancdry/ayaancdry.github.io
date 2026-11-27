@@ -17,298 +17,348 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
 
-<header>
-  <div class="nav-wrap">
-    <span class="site-name">Ayaan Choudhury</span>
-    <nav class="links">
-      <a href="#about">About</a>
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="nav-name" href="#top">Ayaan Choudhury</a>
+    <nav class="nav-links">
+      <a href="#news">News</a>
       <a href="#publications">Publications</a>
       <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
       <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
       <a href="#blog">Blog</a>
-      <a href="#contact">Contact</a>
     </nav>
-    <button id="theme-toggle" type="button" aria-label="Toggle theme"></button>
+    <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
   </div>
 </header>
 
-<main class="container">
+<main id="top">
 
-  <section id="about">
-    <div class="about-header">
-      <h1>Ayaan Choudhury</h1>
-      <p class="subtitle">Final Year Mechanical Engineering @ IIT Jodhpur</p>
+  <section class="scene-band" id="scene3d" aria-label="Interactive 3D overview of my research">
+    <div class="scene-canvas">
+      <div class="scene-loading">Loading 3D scene…</div>
+      <div class="scene-hint">drag to orbit</div>
     </div>
-    <div class="about-body">
-      <img class="avatar-float" src="assets/img/profile2.jpeg" alt="Portrait of Ayaan Choudhury" />
-      <p>
-        Hello! I'm <strong>Ayaan Choudhury</strong>, a final year Mechanical Engineering student with an
-        Interdisciplinary Specialization in Robotics and Mobility Systems at the
-        <a href="https://www.iitj.ac.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Technology Jodhpur</a>.
-        I'm broadly interested in 3D vision and robot autonomy, with my current focus on dexterous manipulation
-        using reinforcement learning and vision-language-action grounding, and LiDAR-based localization and
-        volumetric mapping for autonomous navigation.
-      </p>
-      <p>
-        Currently, for my B.Tech project, I work at the Robotics Lab, Department of Mechanical Engineering, IIT
-        Jodhpur, advised by <a href="https://surilshah.weebly.com/" target="_blank" rel="noopener noreferrer">Prof. Suril Shah</a>,
-        where I am developing a 7-DOF tendon-driven robotic hand for dexterous manipulation including mechanical design, reinforcement-learning-based control, and sim-to-real transfer, along with
-        VLA grounding for language-conditioned pick-and-place, where the hand grasps and
-        places objects specified through natural-language instructions.
-      </p>
-      <p>
-        I also work with <a href="https://3dcomputervision.github.io/" target="_blank" rel="noopener noreferrer">3DVisLab</a>
-        (now at IIT Bombay), supervised by Dr. Avinash Sharma, where I work on developing learning-based LiDAR localization
-        frameworks for robust autonomous navigation in sparse outdoor environments. This (2026) summer, I was a
-        research intern at BotLab Dynamics, supervised by
-        <a href="https://lokender.github.io/" target="_blank" rel="noopener noreferrer">Dr. Lokender Tiwari</a>,
-        where I built real-time volumetric occupancy mapping and incremental ESDF construction from TSDFs for UAV
-        navigation in previously unmapped indoor environments, and deployed a ROS 2-based autonomy pipeline for
-        live collision-free flight.
-      </p>
-      <p>
-        Beyond academics, I've been playing the drums since I was nine, trained at the Trinity Rock &amp; Pop
-        School (Grade 6), and have performed at more events than I can count through school and undergrad, including Inter IIT Cult Meet 6.0, 7.0, and 8.0. Musically, I'm hooked on Indian rock bands like
-        Pineapple Express (<a href="https://www.youtube.com/watch?v=zt28lV7EKPI" target="_blank" rel="noopener noreferrer"><strong><em>jazbaat!</em></strong></a>), The Local Train & Anand Bhaskar Collection (seriously, give them a listen, you'll thank me later), alongside the classic 70s-80s canon: the Beatles, Pink Floyd, and everyone of that era..
-      </p>
+    <div class="scene-cap" aria-live="polite"></div>
+    <div class="scene-bar">
+      <ol class="scene-steps">
+        <li><button class="scene-step" type="button">Sense</button></li>
+        <li><button class="scene-step" type="button">Localize</button></li>
+        <li><button class="scene-step" type="button">Map</button></li>
+        <li><button class="scene-step" type="button">Plan</button></li>
+      </ol>
+      <button class="scene-play" type="button" aria-pressed="true">❚❚ Pause</button>
     </div>
-    <div class="social-links">
-      <a href="mailto:b23me1013@iitj.ac.in" class="icon-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z"/><polyline points="22,6 12,13 2,6"/></svg>
-        Email
-      </a>
-      <a href="https://github.com/ayaancdry" target="_blank" rel="noopener noreferrer" class="icon-link">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.2.66.79.55A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-        GitHub
-      </a>
-      <a href="https://www.linkedin.com/in/ayaan-choudhury" target="_blank" rel="noopener noreferrer" class="icon-link">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-        LinkedIn
-      </a>
-      <a href="https://scholar.google.com/citations?user=rZQzhi0AAAAJ" target="_blank" rel="noopener noreferrer" class="icon-link">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4.34L12 21l7-3.48v-4.34l-7 3.82-7-3.82z"/></svg>
-        Google Scholar
-      </a>
+  </section>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1><span class="first">Ayaan</span> Choudhury</h1>
+        <p class="role">Final Year B.Tech, Mechanical Engineering <span>@ IIT Jodhpur</span></p>
+        <div class="bio">
+          <p>
+            Hello! I'm <strong>Ayaan Choudhury</strong>, a final year Mechanical Engineering student with an
+            Interdisciplinary Specialization in Robotics and Mobility Systems at the
+            <a href="https://www.iitj.ac.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Technology Jodhpur</a>.
+            I'm broadly interested in 3D vision and robot autonomy, with my current focus on dexterous manipulation
+            using reinforcement learning and vision-language-action grounding, and LiDAR-based localization and
+            volumetric mapping for autonomous navigation.
+          </p>
+          <p>
+            Currently, for my B.Tech project, I work at the Robotics Lab, Department of Mechanical Engineering, IIT
+            Jodhpur, advised by <a href="https://surilshah.weebly.com/" target="_blank" rel="noopener noreferrer">Prof. Suril Shah</a>,
+            where I am developing a 7-DOF tendon-driven robotic hand for dexterous manipulation, integrating mechanical design, reinforcement-learning-based control, and
+            VLA grounding for language-conditioned pick-and-place in simulation, where the hand grasps and
+            places objects specified through natural-language instructions.
+          </p>
+          <p>
+            I also work with <a href="https://3dcomputervision.github.io/" target="_blank" rel="noopener noreferrer">3DVisLab</a>
+            (now at IIT Bombay), supervised by Prof. Avinash Sharma, where I work on developing learning-based LiDAR localization
+            frameworks for robust autonomous navigation in sparse outdoor environments. This (2026) summer, I was a
+            research intern at BotLab Dynamics, supervised by
+            <a href="https://lokender.github.io/" target="_blank" rel="noopener noreferrer">Dr. Lokender Tiwari</a>,
+            where I built real-time volumetric occupancy mapping and incremental ESDF construction from TSDFs for UAV
+            navigation in previously unmapped indoor environments, and deployed a ROS 2-based autonomy pipeline for
+            live collision-free flight.
+          </p>
+          <p>
+            Beyond academics, I've been playing the drums since I was nine, trained at the Trinity Rock &amp; Pop
+            School (Grade 6), and have performed at more events than I can count through school and undergrad, including Inter IIT Cult Meet 6.0, 7.0, and 8.0. Musically, I'm hooked on Indian rock bands like
+            Pineapple Express (<a href="https://www.youtube.com/watch?v=zt28lV7EKPI" target="_blank" rel="noopener noreferrer"><strong><em>jazbaat!</em></strong></a>), The Local Train &amp; Anand Bhaskar Collection (seriously, give them a listen, you'll thank me later), alongside the classic 70s-80s canon: the Beatles, Pink Floyd, and everyone of that era..
+          </p>
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="mailto:b23me1013@iitj.ac.in">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email
+          </a>
+          <a class="btn" href="https://scholar.google.com/citations?user=rZQzhi0AAAAJ" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4.34L12 21l7-3.48v-4.34l-7 3.82-7-3.82z"/></svg>
+            Scholar
+          </a>
+          <a class="btn" href="https://github.com/ayaancdry" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.2.66.79.55A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/ayaan-choudhury" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+      <img class="portrait" src="assets/img/profile2.jpeg" alt="Portrait of Ayaan Choudhury" />
     </div>
+  </section>
+
+  <section id="news">
+    <h2 class="sec-h">News</h2>
+    <ul class="news">
+      <li><time>Nov 2026</time><span><span class="hl">SHIFT</span> accepted at <strong>WACV 2027</strong>! 🎉</span></li>
+      <li><time>Sep 2026</time><span>SHIFT preprint is out on <a href="https://arxiv.org/abs/2609.06547" target="_blank" rel="noopener noreferrer">arXiv</a>, with a <a href="https://ayaancdry.github.io/shift-tsdf/" target="_blank" rel="noopener noreferrer">project page</a>.</span></li>
+      <li><time>Jun 2026</time><span>MB-Loc preprint is out on <a href="https://arxiv.org/abs/2606.08744" target="_blank" rel="noopener noreferrer">arXiv</a>.</span></li>
+      <li><time>May 2026</time><span>Started a research internship at BotLab Dynamics with Dr. Lokender Tiwari.</span></li>
+    </ul>
   </section>
 
   <section id="publications">
-    <h2 class="section-title">Publications</h2>
+    <h2 class="sec-h">Publications</h2>
 
-    <div class="card">
-      <div class="card-title">MB-Loc: Multi-planar Bird's-eye-view Localization in outdoor LiDAR scenes</div>
-      <div class="card-meta"><strong><em>Ayaan Choudhury</em></strong>, Preet Savalia, Anirudh Pydah, Avinash Sharma</div>
-      <div class="card-tldr"><strong>TL;DR:</strong> MB-Loc projects LiDAR scans into a multi-planar bird's-eye-view representation and regresses scene coordinates for real-time, viewpoint-robust global localization, outperforming prior 3D scene-coordinate-regression methods in both accuracy and efficiency.</div>
-      <div class="card-links">
-        <a href="https://arxiv.org/abs/2606.08744" target="_blank" rel="noopener noreferrer">arXiv</a>
+    <article class="pub featured">
+      <a class="pub-thumb" href="https://ayaancdry.github.io/shift-tsdf/" target="_blank" rel="noopener noreferrer">
+        <span class="venue-tag">WACV 2027</span>
+        <img src="assets/img/shift-teaser.svg" alt="SHIFT super-ray illustration" loading="lazy" />
+      </a>
+      <div>
+        <h3 class="pub-title">SHIFT: Surface-aware High-speed Integration For TSDFs</h3>
+        <p class="pub-authors"><span class="me">Ayaan Choudhury</span>, Lokender Tiwari</p>
+        <p class="pub-venue"><strong>Accepted at WACV 2027</strong> · <em>IEEE/CVF Winter Conference on Applications of Computer Vision</em></p>
+        <p class="pub-tldr"><strong>TL;DR:</strong> SHIFT speeds up real-time TSDF/ESDF mapping by compressing flat, redundant surface regions into super-rays and freezing converged voxel gradients, cutting integration cost by up to 4× while keeping mesh error within millimeters.</p>
+        <div class="pub-links">
+          <a class="tag" href="https://ayaancdry.github.io/shift-tsdf/" target="_blank" rel="noopener noreferrer">Project Page</a>
+          <a class="tag" href="https://arxiv.org/abs/2609.06547" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a class="tag" href="https://github.com/ayaancdry/shift-tsdf" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
       </div>
-    </div>
+    </article>
 
-    <div class="card">
-      <div class="card-title">SHIFT: Surface-aware High-speed Integration For TSDFs</div>
-      <div class="card-meta"><strong><em>Ayaan Choudhury</em></strong>, Lokender Tiwari</div>
-      <div class="card-tldr"><strong>TL;DR:</strong> SHIFT speeds up real-time TSDF/ESDF mapping by compressing flat, redundant surface regions into super-rays and freezing converged voxel gradients, cutting integration cost by up to 4× while keeping mesh error within millimeters.</div>
-      <div class="card-links">
-        <a href="https://arxiv.org/abs/2609.06547" target="_blank" rel="noopener noreferrer">arXiv</a>
+    <article class="pub">
+      <a class="pub-thumb" href="https://ayaancdry.github.io/mbloc-project-page/" target="_blank" rel="noopener noreferrer" aria-label="MB-Loc on arXiv">
+        <span class="venue-tag pre">Preprint</span>
+        <img src="assets/img/mbloc-teaser.png" alt="Bird's-eye-view slices of a real LiDAR scan" loading="lazy" />
+      </a>
+      <div>
+        <h3 class="pub-title">MB-Loc: Multi-planar Bird's-eye-view Localization in Outdoor LiDAR Scenes</h3>
+        <p class="pub-authors"><span class="me">Ayaan Choudhury</span>, Preet Savalia, Anirudh Pydah, Avinash Sharma</p>
+        <p class="pub-venue"><em>arXiv preprint</em>, 2026</p>
+        <p class="pub-tldr"><strong>TL;DR:</strong> MB-Loc projects LiDAR scans into a multi-planar bird's-eye-view representation and regresses scene coordinates for real-time, viewpoint-robust global localization, outperforming prior 3D scene-coordinate-regression methods in both accuracy and efficiency.</p>
+        <div class="pub-links">
+          <a class="tag" href="https://ayaancdry.github.io/mbloc-project-page/" target="_blank" rel="noopener noreferrer">Project Page</a>
+          <a class="tag" href="https://arxiv.org/abs/2606.08744" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a class="tag" href="https://github.com/ayaancdry/mbloc" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
       </div>
-    </div>
+    </article>
   </section>
 
   <section id="experience">
-    <h2 class="section-title">Experience</h2>
+    <h2 class="sec-h">Experience</h2>
 
-    <h3 class="subsection-title">Research Experience</h3>
-
-    <div class="entry">
-      <div class="entry-header">
-        <span class="entry-title">Robotics Lab, Department of Mechanical Engineering, IIT Jodhpur</span>
-        <span class="entry-meta">Ongoing</span>
+    <h3 class="sub-h">Research</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-title">Robotics Lab, Dept. of Mechanical Engineering, IIT Jodhpur</span>
+          <span class="tl-date now">Aug 2026 – Present</span>
+        </div>
+        <p class="tl-sub">Undergraduate Researcher · Supervisor: <a href="https://surilshah.weebly.com/" target="_blank" rel="noopener noreferrer">Prof. Suril Shah</a></p>
+        <p>Developing a 7-DOF tendon-driven robotic hand for dexterous manipulation, integrating mechanical design, Reinforcement Learning (RL)-based control, and Vision-Language-Action (VLA) grounding for language-conditioned manipulation in simulation.</p>
+        <details class="more">
+          <summary>Details</summary>
+          <ul>
+            <li>Designed and prototyped a 7-DOF tendon-driven robotic hand end-to-end using CAD and 3D printing, engineering the tendon-pulley transmission, joint linkages, and 7-actuator routing for robust power and precision grasp configurations.</li>
+            <li>Modeled the hand's tendon-actuated dynamics and contact-rich interactions in MuJoCo, training grasping and in-hand manipulation policies via Proximal Policy Optimization (PPO); applied domain randomization over friction, mass, and tendon stiffness/damping to ensure robust control, achieving an 82% grasp success rate across 15 simulated objects.</li>
+            <li>Fine-tuned and integrated a VLA model (OpenVLA) within the simulation environment to ground natural-language instructions and RGB-D observations into low-level joint/tendon commands, reaching a 70% task success rate on language-conditioned pick-and-place across 20 novel instructions.</li>
+          </ul>
+        </details>
       </div>
-      <p class="entry-sub">Undergraduate Researcher · Supervisor: <a href="https://surilshah.weebly.com/" target="_blank" rel="noopener noreferrer">Prof. Suril Shah</a></p>
-      <p>Developing a 7-DOF tendon-driven robotic hand for dexterous manipulation, integrating mechanical design, reinforcement learning-based control, sim-to-real transfer, and Vision-Language-Action (VLA) grounding for language-conditioned manipulation.</p>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-title">3DVisLab, Dept. of Computer Science and Engineering, IIT Bombay</span>
+          <span class="tl-date now">Nov 2025 – Present</span>
+        </div>
+        <p class="tl-sub">Undergraduate Researcher · Supervisor: <a href="https://3dcomputervision.github.io/" target="_blank" rel="noopener noreferrer">Prof. Avinash Sharma</a></p>
+        <p>Developing learning-based LiDAR localization frameworks for robust autonomous navigation in sparse outdoor environments, in collaboration with Qualcomm.</p>
+        <details class="more">
+          <summary>Details</summary>
+          <ul>
+            <li>Designed a Z-sliced Multi-planar Bird's-Eye-View (BEV) representation that projects 3D LiDAR scans into 15 discretized horizontal planes at 512×512 grid resolution, and built a Scene Coordinate Regression pipeline using a ResNet-based CNN encoder-decoder with a KL-regularized deterministic latent bottleneck and CBAM attention to regress dense 3D world coordinates, with a compact 16M-parameter model that is 6.5× smaller than leading 3D-convolution baselines.</li>
+            <li>Integrated RANSAC-based geometric inference with closed-form SVD (Kabsch) pose recovery to align local LiDAR scans with predicted world coordinates, achieving a state-of-the-art average of 0.91 m translation error and 2.30° rotation error on large-scale outdoor benchmarks, with an optimized end-to-end pipeline running at ~21 ms per frame – a 2.6 to 6.9× speedup over diffusion-based and 3D scene-coordinate-regression baselines.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="tl-item past">
+        <div class="tl-head">
+          <span class="tl-title">Dept. of Mechanical Engineering, IIT Jodhpur</span>
+          <span class="tl-date">Aug 2024 – Dec 2025</span>
+        </div>
+        <p class="tl-sub">Undergraduate Researcher · Supervisor: <a href="https://sites.google.com/view/ribyabrahamboby/home" target="_blank" rel="noopener noreferrer">Prof. Riby Abraham Boby</a></p>
+        <p>Developed an adaptive peg-in-hole robotic assembly framework using multimodal sensing, contact-aware control, and sim-to-real transfer.</p>
+        <details class="more">
+          <summary>Details</summary>
+          <ul>
+            <li>Integrated real-time spatial feedback from camera streams in MuJoCo to guide manipulator motion, improving approach and alignment accuracy by 15% under varied initial configurations.</li>
+            <li>Processed high-frequency force-torque sensor signals at 1000 Hz to detect contact states, guide insertion behavior during precision assembly tasks, and improve assembly execution efficiency, reducing overall cycle time by 20% under uncertain insertion conditions.</li>
+          </ul>
+        </details>
+      </div>
     </div>
 
-    <div class="entry">
-      <div class="entry-header">
-        <span class="entry-title">3DVisLab, Department of Computer Science and Engineering, IIT Bombay</span>
-        <span class="entry-meta">Ongoing</span>
+    <h3 class="sub-h">Industry</h3>
+    <div class="timeline">
+      <div class="tl-item past">
+        <div class="tl-head">
+          <span class="tl-title">BotLab Dynamics</span>
+          <span class="tl-date">May 2026 – Jul 2026</span>
+        </div>
+        <p class="tl-sub">Research Intern · Noida, Uttar Pradesh</p>
+        <p>Developed autonomous navigation capabilities for Unmanned Aerial Vehicles (UAVs) operating in previously unmapped indoor environments.</p>
+        <details class="more">
+          <summary>Details</summary>
+          <ul>
+            <li>Built real-time volumetric occupancy mapping from onboard sensor streams and constructed Euclidean Signed Distance Fields (ESDFs) incrementally from Truncated Signed Distance Fields (TSDFs), reducing per-frame TSDF integration latency by up to 4× relative to state-of-the-art systems.</li>
+            <li>Engineered a ROS 2-based onboard autonomy pipeline integrating mapping, planning, and control, and deployed it on a physical UAV flight computer, validating real-time collision-free trajectory generation through live indoor flights in cluttered, GPS-denied environments.</li>
+          </ul>
+        </details>
       </div>
-      <p class="entry-sub">Undergraduate Researcher · Supervisor: <a href="https://3dcomputervision.github.io/" target="_blank" rel="noopener noreferrer">Dr. Avinash Sharma</a></p>
-      <p>Developing learning-based LiDAR localization frameworks for robust autonomous navigation in sparse outdoor environments, in collaboration with Qualcomm.</p>
-      <ul>
-        <li>Designed a Z-sliced Multi-planar Bird's-Eye-View (BEV) representation that projects 3D LiDAR scans into 15 discretized horizontal planes at 512×512 grid resolution, and built a Scene Coordinate Regression pipeline using a ResNet-based CNN encoder-decoder with a KL-regularized deterministic latent bottleneck and CBAM attention to regress dense 3D world coordinates, with a compact 16M-parameter model that is 6.5× smaller than leading 3D-convolution baselines.</li>
-        <li>Integrated RANSAC-based geometric inference with closed-form SVD (Kabsch) pose recovery to align local LiDAR scans with predicted world coordinates, achieving a state-of-the-art average of 0.91 m translation error and 2.30° rotation error on large-scale outdoor benchmarks, with an optimized end-to-end pipeline running at ~21 ms per frame – a 2.6 to 6.9× speedup over diffusion-based and 3D scene-coordinate-regression baselines.</li>
-      </ul>
+
+      <div class="tl-item past">
+        <div class="tl-head">
+          <span class="tl-title">Kites AI</span>
+          <span class="tl-date">May 2024 – Jun 2024</span>
+        </div>
+        <p class="tl-sub">Computer Vision Intern · Gurgaon, Haryana</p>
+        <details class="more">
+          <summary>Details</summary>
+          <ul>
+            <li>Developed OCR pipelines using OpenCV, Tesseract, Detectron2, PaddleOCR, and LayoutParser for processing health and medical invoices in collaboration with IIT Delhi and AIIMS, achieving 91.7% extraction accuracy.</li>
+            <li>Enhanced Lipikaar, an OCR library developed by IIT Delhi for indigenous languages, by fixing bugs, improving character recognition accuracy by 20%, and expanding language-processing capabilities.</li>
+          </ul>
+        </details>
+      </div>
     </div>
 
-    <div class="entry">
-      <div class="entry-header">
-        <span class="entry-title">Department of Mechanical Engineering, IIT Jodhpur</span>
-        <span class="entry-meta">Aug 2024 – Dec 2025</span>
+    <h3 class="sub-h">Teaching</h3>
+    <div class="timeline">
+      <div class="tl-item past">
+        <div class="tl-head">
+          <span class="tl-title">Introduction to Machine Learning (CSL2010), IIT Jodhpur</span>
+          <span class="tl-date">Aug 2025 – Dec 2025</span>
+        </div>
+        <p class="tl-sub">Teaching Assistant</p>
+        <p>Mentored over 300 sophomore students through weekly laboratory sessions, programming support, and conceptual guidance in core machine learning topics.</p>
       </div>
-      <p class="entry-sub">Undergraduate Researcher · Supervisor: <a href="https://sites.google.com/view/ribyabrahamboby/home" target="_blank" rel="noopener noreferrer">Dr. Riby Abraham Boby</a></p>
-      <p>Developed an adaptive peg-in-hole robotic assembly framework using multimodal sensing, contact-aware control, and sim-to-real transfer.</p>
-      <ul>
-        <li>Integrated real-time spatial feedback from camera streams in MuJoCo to guide manipulator motion, improving approach and alignment accuracy by 15% under varied initial configurations.</li>
-        <li>Processed high-frequency force-torque sensor signals at 1000 Hz to detect contact states, guide insertion behavior during precision assembly tasks, and improve assembly execution efficiency, reducing overall cycle time by 20% under uncertain insertion conditions.</li>
-      </ul>
-    </div>
-
-    <h3 class="subsection-title">Industrial Experience</h3>
-
-    <div class="entry">
-      <div class="entry-header">
-        <span class="entry-title">BotLab Dynamics</span>
-        <span class="entry-meta">May 2026 – Jul 2026</span>
-      </div>
-      <p class="entry-sub">Research Intern · Noida, Uttar Pradesh</p>
-      <p>Developed autonomous navigation capabilities for unmanned aerial vehicles operating in previously unmapped indoor environments.</p>
-      <ul>
-        <li>Built real-time volumetric occupancy mapping from onboard sensor streams and constructed Euclidean Signed Distance Fields (ESDFs) incrementally from Truncated Signed Distance Fields (TSDFs), reducing per-frame TSDF integration latency by ~50% on average relative to state-of-the-art systems (preprint forthcoming).</li>
-        <li>Engineered a ROS 2-based onboard autonomy pipeline integrating mapping, planning, and control, and deployed it on a physical UAV flight computer, validating real-time collision-free trajectory generation through live indoor flights in cluttered, GPS-denied environments.</li>
-      </ul>
-    </div>
-
-    <div class="entry">
-      <div class="entry-header">
-        <span class="entry-title">Kites AI</span>
-        <span class="entry-meta">May 2024 – Jun 2024</span>
-      </div>
-      <p class="entry-sub">Computer Vision Intern · Gurgaon, Haryana</p>
-      <ul>
-        <li>Developed OCR pipelines using OpenCV, Tesseract, Detectron2, PaddleOCR, and LayoutParser for processing health and medical invoices in collaboration with IIT Delhi and AIIMS, achieving 91.7% extraction accuracy.</li>
-        <li>Enhanced Lipikaar, an OCR library developed by IIT Delhi for indigenous languages, by fixing bugs, improving character recognition accuracy by 20%, and expanding language-processing capabilities.</li>
-      </ul>
-    </div>
-
-    <h3 class="subsection-title">Teaching Experience</h3>
-
-    <div class="entry">
-      <div class="entry-header">
-        <span class="entry-title">Introduction to Machine Learning (CSL2010), IIT Jodhpur</span>
-        <span class="entry-meta">Aug 2025 – Dec 2025</span>
-      </div>
-      <p class="entry-sub">Teaching Assistant</p>
-      <ul>
-        <li>Mentored over 300 sophomore students through weekly laboratory sessions, programming support, and conceptual guidance in core machine learning topics.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="education">
-    <h2 class="section-title">Education</h2>
-
-    <div class="entry">
-      <div class="entry-header">
-        <span class="entry-title">Indian Institute of Technology Jodhpur</span>
-        <span class="entry-meta">2023 – 2027</span>
-      </div>
-      <p class="entry-sub">Bachelor of Technology in Mechanical Engineering with Interdisciplinary Specialization in Robotics and Mobility Systems · CGPA: 8.88</p>
-    </div>
-
-    <div class="entry">
-      <div class="entry-header">
-        <span class="entry-title">Delhi Public School, Dwarka</span>
-        <span class="entry-meta">2008 – 2023</span>
-      </div>
-      <p class="entry-sub">High School Diploma · AISSCE: 95.6</p>
     </div>
   </section>
 
   <section id="projects">
-    <h2 class="section-title">Projects</h2>
-
+    <h2 class="sec-h">Projects</h2>
     <div class="grid">
-      <div class="card">
-        <div class="card-title">Fast-Planner</div>
-        <div class="card-desc">Developed a complete ROS 2 port of the Fast-Planner robust flight navigation stack. Authored a comprehensive blog tutorial documenting the architectural migration of real-world robotics stacks from ROS 1 to ROS 2.</div>
-        <div class="card-links"><a href="https://github.com/ayaancdry/Fast-Planner-ROS2/tree/ros2-humble-port" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      <a class="proj" href="https://github.com/ayaancdry/Fast-Planner-ROS2/tree/ros2-humble-port" target="_blank" rel="noopener noreferrer">
+        <h4>Fast-Planner <span class="arrow">↗</span></h4>
+        <p>Developed a complete ROS 2 port of the Fast-Planner robust flight navigation stack. Authored a comprehensive blog tutorial documenting the architectural migration of real-world robotics stacks from ROS 1 to ROS 2.</p>
+      </a>
+      <a class="proj" href="https://github.com/ayaancdry/ur5e-peg-in-hole" target="_blank" rel="noopener noreferrer">
+        <h4>Contact-Rich Peg-in-Hole Assembly with UR5e <span class="arrow">↗</span></h4>
+        <p>Impedance-controlled UR5e peg-in-hole assembly in MuJoCo, with a CLIP-conditioned visuomotor policy trained via imitation learning for language-guided insertion.</p>
+      </a>
+      <a class="proj" href="https://github.com/ayaancdry/SpectraScore/tree/ayaan" target="_blank" rel="noopener noreferrer">
+        <h4>SpectraScore <span class="arrow">↗</span></h4>
+        <p>Semantic-perceptual color realism metric and image colorization model.</p>
+      </a>
+      <a class="proj" href="https://github.com/ayaancdry/DualArmExoskeleton" target="_blank" rel="noopener noreferrer">
+        <h4>Dual-Arm Exoskeleton <span class="arrow">↗</span></h4>
+        <p>MATLAB kinematics and simulation for a 14-DOF dual-arm exoskeleton.</p>
+      </a>
+      <a class="proj" href="https://github.com/ayaancdry/smartsearch" target="_blank" rel="noopener noreferrer">
+        <h4>Smart Search <span class="arrow">↗</span></h4>
+        <p>Responsive autocomplete with Trie and Suffix Trie data structures.</p>
+      </a>
+      <a class="proj" href="https://github.com/ayaancdry/DemocrEase" target="_blank" rel="noopener noreferrer">
+        <h4>DemocrEase <span class="arrow">↗</span></h4>
+        <p>Client-server voting system with bar graph visualization.</p>
+      </a>
+      <a class="proj" href="https://github.com/ayaancdry/dsa_implementations" target="_blank" rel="noopener noreferrer">
+        <h4>DSA Implementations <span class="arrow">↗</span></h4>
+        <p>Core data structures and algorithms in C and C++.</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="sec-h">Education</h2>
+    <div class="edu">
+      <div class="edu-item">
+        <span class="tl-title">Indian Institute of Technology Jodhpur</span>
+        <span class="tl-date">2023 – 2027</span>
+        <p class="tl-sub">B.Tech in Mechanical Engineering with Interdisciplinary Specialization in Robotics and Mobility Systems · CGPA <span class="score">8.88</span></p>
       </div>
-      <div class="card">
-        <div class="card-title">SpectraScore</div>
-        <div class="card-desc">Semantic-perceptual color realism metric and image colorization model.</div>
-        <div class="card-links"><a href="https://github.com/ayaancdry/SpectraScore/tree/ayaan" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      </div>
-      <div class="card">
-        <div class="card-title">Dual-Arm Exoskeleton</div>
-        <div class="card-desc">MATLAB kinematics and simulation for a 14-DOF dual-arm exoskeleton.</div>
-        <div class="card-links"><a href="https://github.com/ayaancdry/DualArmExoskeleton" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      </div>
-      <div class="card">
-        <div class="card-title">Smart Search</div>
-        <div class="card-desc">Responsive autocomplete with Trie and Suffix Trie data structures.</div>
-        <div class="card-links"><a href="https://github.com/ayaancdry/smartsearch" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      </div>
-      <div class="card">
-        <div class="card-title">DemocrEase</div>
-        <div class="card-desc">Client-server voting system with bar graph visualization.</div>
-        <div class="card-links"><a href="https://github.com/ayaancdry/DemocrEase" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      </div>
-      <div class="card">
-        <div class="card-title">DSA Implementations</div>
-        <div class="card-desc">Core data structures and algorithms in C and C++.</div>
-        <div class="card-links"><a href="https://github.com/ayaancdry/dsa_implementations" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      <div class="edu-item">
+        <span class="tl-title">Delhi Public School, Dwarka</span>
+        <span class="tl-date">2008 – 2023</span>
+        <p class="tl-sub">High School Diploma · AISSCE <span class="score">95.2%</span></p>
       </div>
     </div>
   </section>
 
   <section id="blog">
-    <h2 class="section-title">Blog</h2>
-
-    <div class="card">
-      <div class="card-title">Porting a Real Robotics Stack from ROS1 to ROS2: A Guide</div>
-      <div class="card-desc">A practical guide to porting a real robotics stack from ROS1 to ROS2, covering the migration process and lessons learned along the way.</div>
-      <div class="card-links"><a href="https://medium.com/@ayaan.cdry/porting-a-real-robotics-stack-from-ros1-to-ros2-a-guide-9ae869cd1591" target="_blank" rel="noopener noreferrer">Read on Medium</a></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">Tutorial: How to Spawn a Robot in a Custom Gazebo World using ROS2 Humble</div>
-      <div class="card-desc">A step-by-step guide to spawning robots in custom Gazebo worlds using ROS 2 Humble, with practical tips and visuals for robotics simulation enthusiasts.</div>
-      <div class="card-links"><a href="https://medium.com/@ayaan.cdry/tutorial-how-to-spawn-a-robot-in-a-custom-gazebo-world-using-ros2-humble-e4a2f3c6e95b" target="_blank" rel="noopener noreferrer">Read on Medium</a></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">Step-by-step Upgrading Ubuntu 20.04 to 22.04 on a Dual Boot System</div>
-      <div class="card-desc">A complete walkthrough for safely upgrading Ubuntu on a dual-boot system, with troubleshooting tips and visuals for a smooth transition to Jammy Jellyfish.</div>
-      <div class="card-links"><a href="https://medium.com/@ayaan.cdry/step-by-step-upgrading-ubuntu-20-04-to-22-04-on-a-dual-boot-system-c19828b209a4" target="_blank" rel="noopener noreferrer">Read on Medium</a></div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <h2 class="section-title">Contact</h2>
-    <p>The best way to reach me is by email.</p>
-    <div class="social-links">
-      <a href="mailto:b23me1013@iitj.ac.in" class="icon-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z"/><polyline points="22,6 12,13 2,6"/></svg>
-        b23me1013@iitj.ac.in
-      </a>
-      <a href="https://github.com/ayaancdry" target="_blank" rel="noopener noreferrer" class="icon-link">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.2.66.79.55A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-        GitHub
-      </a>
-      <a href="https://www.linkedin.com/in/ayaan-choudhury" target="_blank" rel="noopener noreferrer" class="icon-link">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-        LinkedIn
-      </a>
-      <a href="https://scholar.google.com/citations?user=rZQzhi0AAAAJ" target="_blank" rel="noopener noreferrer" class="icon-link">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4.34L12 21l7-3.48v-4.34l-7 3.82-7-3.82z"/></svg>
-        Google Scholar
-      </a>
-    </div>
+    <h2 class="sec-h">Blog</h2>
+    <ul class="rows">
+      <li><a href="https://medium.com/@ayaan.cdry/porting-a-real-robotics-stack-from-ros1-to-ros2-a-guide-9ae869cd1591" target="_blank" rel="noopener noreferrer">
+        <span><span class="r-title">Porting a Real Robotics Stack from ROS1 to ROS2: A Guide</span>
+        <span class="r-desc">A practical guide to porting a real robotics stack from ROS1 to ROS2, covering the migration process and lessons learned along the way.</span></span>
+        <span class="r-meta">Medium ↗</span></a></li>
+      <li><a href="https://medium.com/@ayaan.cdry/tutorial-how-to-spawn-a-robot-in-a-custom-gazebo-world-using-ros2-humble-e4a2f3c6e95b" target="_blank" rel="noopener noreferrer">
+        <span><span class="r-title">Tutorial: How to Spawn a Robot in a Custom Gazebo World using ROS2 Humble</span>
+        <span class="r-desc">A step-by-step guide to spawning robots in custom Gazebo worlds using ROS 2 Humble, with practical tips and visuals for robotics simulation enthusiasts.</span></span>
+        <span class="r-meta">Medium ↗</span></a></li>
+      <li><a href="https://medium.com/@ayaan.cdry/step-by-step-upgrading-ubuntu-20-04-to-22-04-on-a-dual-boot-system-c19828b209a4" target="_blank" rel="noopener noreferrer">
+        <span><span class="r-title">Step-by-step Upgrading Ubuntu 20.04 to 22.04 on a Dual Boot System</span>
+        <span class="r-desc">A complete walkthrough for safely upgrading Ubuntu on a dual-boot system, with troubleshooting tips and visuals for a smooth transition to Jammy Jellyfish.</span></span>
+        <span class="r-meta">Medium ↗</span></a></li>
+    </ul>
   </section>
 
 </main>
 
 <footer>
-  &copy; 2026 Ayaan Choudhury
+  <span>&copy; 2026 Ayaan Choudhury</span>
+  <span><a href="mailto:b23me1013@iitj.ac.in">b23me1013@iitj.ac.in</a></span>
 </footer>
 
-<script src="assets/js/theme.js"></script>
+<script src="assets/js/main.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+  import("./assets/js/hero3d.js").catch(function (e) {
+    console.error(e);
+    var l = document.querySelector(".scene-loading");
+    if (l) l.textContent = "3D preview unavailable in this browser.";
+  });
+</script>
 </body>
 </html>
